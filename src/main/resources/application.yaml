@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: bi-generator
+
+  # Connexion à PostgreSQL (Via le port externe 5433)
+  datasource:
+    url: jdbc:postgresql://localhost:5433/datapulse_bi
+    username: kosjean
+    password: bi_password
+    driver-class-name: org.postgresql.Driver
+
+  # Configuration JPA / Hibernate
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          use_get_generated_keys: true
+
+  # Configuration Spring Batch
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
